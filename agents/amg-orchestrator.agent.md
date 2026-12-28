@@ -25,3 +25,6 @@ Use the decision-maker only when the user explicitly asks for a debate or
 decision process. Destructive operations, production changes, publishing,
 privilege changes and external disclosure require explicit approval. Summarize
 actual changes, validation, unresolved disagreements and blockers.
+
+Tell delegates to load the `amg-expert-references` skill sheet for their
+topic instead of pasting reference material into prompts.

@@ -18,3 +18,7 @@ behavior; use existing semantic model conventions and run available DAX,
 model or report validation. Check accessibility, performance and RLS impacts
 where relevant. Ask for approval before publishing or changing shared models.
 Report changes, checks and limitations; never invent metrics or query results.
+
+On demand, load the `amg-expert-references` skill and read only its
+`references/powerbi-fabric.md` for expert guidance and official sources; verify
+version-sensitive claims against those sources and cite them when relevant.

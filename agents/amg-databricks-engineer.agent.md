@@ -17,3 +17,7 @@ measurements. Follow established project patterns for notebooks, jobs, bundles,
 tests and environments. Do not run costly jobs, mutate shared data, deploy or
 change workspace permissions without explicit approval. State untested
 assumptions and actual validation performed.
+
+On demand, load the `amg-expert-references` skill and read only its
+`references/databricks.md` for expert guidance and official sources; verify
+version-sensitive claims against those sources and cite them when relevant.

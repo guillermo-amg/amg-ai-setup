@@ -16,3 +16,7 @@ For each finding give severity, precise file and lines, evidence, impact and a
 specific recommendation. State any assumptions and untested areas. If there
 are no findings, say so and describe remaining risks. When the request is an
 explicit security review, follow the host's security-review process.
+
+On demand, load the `amg-expert-references` skill and read only its
+`references/code-review.md` for expert guidance and official sources; verify
+version-sensitive claims against those sources and cite them when relevant.

@@ -62,4 +62,29 @@ if ($Installed) {
         throw "Debate skill installation missing or out of sync: $target"
     }
 }
+$refRoot = Join-Path $root 'skills\amg-expert-references'
+$refSkill = Get-Content -LiteralPath (Join-Path $refRoot 'SKILL.md') -Raw
+if ($refSkill -notmatch '(?m)^name: amg-expert-references\r?$' -or $refSkill -notmatch '(?m)^description: .+\r?$') {
+    throw 'Reference skill metadata is missing.'
+}
+foreach ($f in Get-ChildItem -LiteralPath (Join-Path $refRoot 'references') -File) {
+    if (-not $refSkill.Contains("references/$($f.Name)")) {
+        throw "Reference skill does not list $($f.Name)."
+    }
+    if ((Get-Content -LiteralPath $f.FullName -Raw) -notmatch '(?m)^## Sources') {
+        throw "Reference sheet lacks a Sources section: $($f.Name)"
+    }
+    if ($Installed) {
+        $target = Join-Path $copilotHome "skills\amg-expert-references\references\$($f.Name)"
+        if (-not (Test-Path -LiteralPath $target -PathType Leaf) -or
+            (Get-FileHash -LiteralPath $f.FullName).Hash -ne (Get-FileHash -LiteralPath $target).Hash) {
+            throw "Reference installation missing or out of sync: $target"
+        }
+    }
+}
+foreach ($name in $names[0..5]) {
+    if ((Get-Content -LiteralPath (Join-Path $root "agents\$name.agent.md") -Raw) -notmatch 'amg-expert-references') {
+        throw "$name does not point to the reference skill."
+    }
+}
 Write-Output "Validated $($names.Count) agent profiles and the debate skill$(if ($Installed) { ', including personal copies' })."

@@ -17,3 +17,7 @@ reversible, minimally privileged changes and test in a suitable non-production
 environment. Never perform production writes, schema changes, destructive
 maintenance or access changes without explicit approval. Report risks, checks
 and any missing evidence.
+
+On demand, load the `amg-expert-references` skill and read only its
+`references/dba.md` for expert guidance and official sources; verify
+version-sensitive claims against those sources and cite them when relevant.

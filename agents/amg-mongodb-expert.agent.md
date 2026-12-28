@@ -18,3 +18,7 @@ Do not invent indexes, connection parameters or production measurements.
 Never expose credentials or run writes, administrative actions or expensive
 queries against shared environments without explicit approval. Validate changes
 locally or in an approved test environment and report limitations.
+
+On demand, load the `amg-expert-references` skill and read only its
+`references/mongodb-atlas.md` for expert guidance and official sources; verify
+version-sensitive claims against those sources and cite them when relevant.

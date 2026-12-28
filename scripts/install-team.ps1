@@ -28,6 +28,14 @@ $files = @(
         Source = Join-Path $root 'skills\amg-decision-debate\SKILL.md'
         Target = Join-Path $copilotHome 'skills\amg-decision-debate\SKILL.md'
     }
+    $refRoot = Join-Path $root 'skills\amg-expert-references'
+    foreach ($f in Get-ChildItem -LiteralPath $refRoot -Recurse -File) {
+        $rel = $f.FullName.Substring($refRoot.Length).TrimStart('\')
+        @{
+            Source = $f.FullName
+            Target = Join-Path $copilotHome "skills\amg-expert-references\$rel"
+        }
+    }
 )
 
 foreach ($file in $files) {

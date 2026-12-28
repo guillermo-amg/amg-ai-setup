@@ -19,3 +19,17 @@ Do not assume the user's exact job title, authority, business rules or access.
   destructive operations, publishing and permission changes.
 - Instructions are not a security boundary: retain tool approvals, least
   privilege, branch protection and organizational policies.
+
+## Layout and conventions
+
+- `agents\*.agent.md`: one profile per specialist; frontmatter must keep
+  `name` (matching the file), `description` and
+  `include-custom-instructions: true`. Keep prompts short.
+- `skills\amg-expert-references`: per-topic reference sheets with source
+  links, loaded on demand. Put detailed or version-sensitive guidance there,
+  not in agent prompts. Each sheet must keep a `## Sources` section and be
+  listed in that skill's `SKILL.md`.
+- Cite only official or authoritative sources; do not invent features, flags
+  or URLs. Re-verify links when updating a sheet.
+- After changes run `tests\test-team.ps1`, then `scripts\install-team.ps1
+  -Update` after review. Authoring details: `.github\instructions\`.

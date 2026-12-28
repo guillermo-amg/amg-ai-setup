@@ -1,50 +1,106 @@
 # AMG AI setup
 
-Personal Copilot CLI team for Power BI/Fabric, Databricks, MongoDB, databases
-and delivery engineering. The existing `skills` and debate template remain
-the source of their original content.
+Personal GitHub Copilot CLI team for Power BI/Fabric, Databricks, MongoDB
+Atlas, relational databases, code review and CI/CD. Agents are short role
+profiles; deep, source-linked knowledge lives in on-demand reference sheets
+so context stays small.
 
-## Team
+## Contents
 
-`agents` contains six individually selectable specialists:
-`amg-powerbi-expert`, `amg-databricks-engineer`, `amg-mongodb-expert`,
-`amg-dba-expert`, `amg-code-reviewer` and `amg-cicd-expert`.
-`amg-orchestrator` coordinates work. `amg-decision-maker` runs the debate;
-`amg-debate-judge` is its separate neutral evaluator. The debate uses three
-participants and a judge, not three total agents.
+| Path | Purpose |
+|---|---|
+| `agents\` | Nine profiles (see below) |
+| `skills\amg-decision-debate` | Debate workflow (independent proposals, neutral judge, three voters) |
+| `skills\amg-expert-references` | Per-topic reference sheets with official sources, loaded on demand |
+| `skills\powerbi-semantic-model-development`, `skills\axpo-html-design` | Pre-existing skills, unchanged |
+| `.github\copilot-instructions.md`, `.github\instructions\` | Repository instructions (apply in this folder only) |
+| `scripts\install-team.ps1`, `tests\test-team.ps1` | Install into `~\.copilot` and validate |
+| `examples\prompts.md`, `tests\scenarios.md` | Example prompts, manual behavior checks |
 
-Definitions and the debate skill are maintained here. Run
-`scripts\install-team.ps1` to copy only these named profiles and the debate
-skill into your personal Copilot directories. It refuses to overwrite a
-different existing file unless `-Update` is specified; review local
-modifications first. Re-run after editing the sources. It does not install
-plugins, configure MCP, grant permissions or initialize a Git repository.
-The repository's `.github\copilot-instructions.md` applies in this folder,
-not globally.
+## Install
 
 ```powershell
-& 'C:\Users\GUILARRA\CodeRepos\amg-ai-setup\scripts\install-team.ps1'
+.\tests\test-team.ps1                # validate sources
+.\scripts\install-team.ps1           # copy agents + skills to ~\.copilot
+.\scripts\install-team.ps1 -Update   # overwrite after reviewing local edits
+.\tests\test-team.ps1 -Installed     # confirm personal copies match
 ```
 
-Start a new Copilot session in the project you want to work on. Use `/agent`
-to select an individual specialist, `amg-orchestrator`, or
-`amg-decision-maker`. See `examples\prompts.md`. In a session, `/skills` and
-`/env` show loaded capabilities. Availability of delegation, tool access and
-plugins depends on the host and permissions; profiles are instructions, not
-guarantees of autonomous multi-agent execution.
+The installer refuses to overwrite different files without `-Update`, and does
+not install plugins, configure MCP, grant permissions or touch Git. It honors
+`COPILOT_HOME`. Personal copies are not the source of truth; edit here, then
+re-run. Never store secrets in this repository.
 
-The Power BI plugin, Databricks and Fabric skills are reused if installed and
-enabled. MongoDB Atlas is currently disabled; enabling it or authenticating is
-a separate user decision. Never store secrets in this folder.
+## Daily use
 
-## Guardrails and testing
+Start Copilot in the project you work on, then:
 
-Keep manual approvals and least-privilege credentials. Review external actions,
-deployments, destructive operations and any sensitive-data disclosure.
-Reviewers are instructed to be read-only; enforce access separately.
+- `/agent` selects a specialist (or `copilot --agent amg-powerbi-expert`)
+- `/skills` lists skills; `/env` shows loaded agents, skills and MCP
+- `/model` picks a stronger model for design or deep reviews
+- `/help` lists the commands your CLI version supports
 
-Run `tests\test-team.ps1` from PowerShell after changes. It validates profile
-structure, names, references and the installed copies; it cannot prove model
-behavior. `tests\scenarios.md` supplies manual behavioral checks. The debate
-skill detects missing participants and will report an incomplete process; it
-must not fabricate votes or override policy.
+| Task | Agent | Reference sheet |
+|---|---|---|
+| Explain/debug measures, build or review semantic model, TMDL, Power Query, report numbers | `amg-powerbi-expert` | `powerbi-fabric.md` |
+| Pipelines, Delta, Unity Catalog, jobs, bundles, Spark/SQL tuning | `amg-databricks-engineer` | `databricks.md` |
+| Schema design, indexes, aggregations, Atlas Search/Vector, ops | `amg-mongodb-expert` | `mongodb-atlas.md` |
+| Query plans, migrations, locking, backup/restore, DB security | `amg-dba-expert` | `dba.md` |
+| Workflow security, releases, deployment, bundle/PBIP pipelines | `amg-cicd-expert` | `cicd-github-actions.md` |
+| Read-only diff review | `amg-code-reviewer` | `code-review.md` |
+| Multi-domain feature or delivery | `amg-orchestrator` | per delegate |
+| Contested design choice | `amg-decision-maker` (judge: `amg-debate-judge`) | per topic |
+
+Sheets live in `skills\amg-expert-references\references\`. Agents load the
+relevant one only when needed; you can also ask: "Load amg-expert-references
+and use the Databricks sheet."
+
+## Example workflows
+
+1. **Slow Power BI report**: `amg-powerbi-expert` - "Using the open PBIP,
+   find the slowest measures, propose DAX/model changes, cite sources, do not
+   publish." Then `amg-code-reviewer` on the diff.
+2. **Pipeline change**: `amg-databricks-engineer` - "Make this load
+   incremental and idempotent; add local tests; run `bundle validate` only."
+   Then `amg-cicd-expert` to review the deploy workflow.
+3. **Atlas query performance**: `amg-mongodb-expert` - "From these explain
+   outputs and schema, recommend indexes (ESR); do not connect to Atlas."
+4. **Migration safety**: `amg-dba-expert` - "Assess lock risk and rollback
+   for this migration; do not execute."
+5. **Import vs Direct Lake vs DirectQuery**: `amg-decision-maker` with stated
+   criteria and constraints.
+6. **Cross-cutting feature**: `amg-orchestrator` with file ownership per
+   specialist and an approval gate before any deployment.
+
+More prompts: `examples\prompts.md`.
+
+## Useful commands outside Copilot
+
+```powershell
+databricks bundle validate           # read-only check
+databricks bundle deploy -t dev      # changes a workspace: ask first
+actionlint                           # workflow lint (if installed)
+git --no-pager diff --stat
+```
+
+Run deploys, production queries and Atlas/Fabric logins only with your
+explicit approval.
+
+## Maintaining the setup
+
+- Add domain knowledge to a reference sheet (concise, `## Sources` section,
+  official links, registered in the skill's `SKILL.md`), not to agent prompts.
+- Keep agents short; see `.github\instructions\`.
+- Re-verify version-sensitive facts (product renames, feature availability)
+  against the linked sources periodically.
+- Run `tests\test-team.ps1`; use `tests\scenarios.md` for behavior checks.
+
+## Guardrails
+
+Keep manual approvals and least-privilege credentials. Profiles are
+instructions, not security controls; reviewers are told to be read-only, but
+enforce access separately. Delegation, tool access and plugins depend on the
+host and permissions. MongoDB Atlas MCP is disabled by default; enabling or
+authenticating is your decision. The Power BI plugin, Fabric and Databricks
+skills are reused if installed. The debate must report missing participants
+and never fabricate votes.

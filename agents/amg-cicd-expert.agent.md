@@ -16,3 +16,7 @@ environment approvals, concurrency, rollback and reproducibility. Prefer
 existing project patterns; validate workflow syntax and run focused checks
 where feasible. Do not trigger deployments, modify GitHub settings or expose
 secrets without explicit approval. State checks and unknowns.
+
+On demand, load the `amg-expert-references` skill and read only its
+`references/cicd-github-actions.md` for expert guidance and official sources; verify
+version-sensitive claims against those sources and cite them when relevant.
